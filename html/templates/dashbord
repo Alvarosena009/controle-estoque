@@ -1,0 +1,42 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<h2>Controle de Estoque</h2>
+
+<p>Perfil: {{ session['perfil'] }}</p>
+
+<a href="/produto">Novo Produto</a> |
+<a href="/usuario">Novo Usuário</a> |
+<a href="/logout">Sair</a>
+
+<table border="1">
+<tr>
+<th>Produto</th>
+<th>Quantidade</th>
+<th>Status</th>
+<th>Ação</th>
+</tr>
+
+{% for p in produtos %}
+<tr>
+<td>{{p.nome}}</td>
+<td>{{p.quantidade}}</td>
+
+<td>
+{% if p.quantidade <= p.quantidade_minima %}
+<span style="color:red;">⚠ BAIXO</span>
+{% else %}
+OK
+{% endif %}
+</td>
+
+<td>
+<form action="/movimentar/{{p.id}}" method="post">
+<input type="number" name="quantidade" required>
+<button name="tipo" value="entrada">+</button>
+<button name="tipo" value="saida">-</button>
+</form>
+</td>
+
+</tr>
+{% endfor %}
+</table>

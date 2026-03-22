@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<h2>Cadastro de Produto</h2>
+
+<form method="post">
+<input name="nome" placeholder="Nome"><br>
+<input name="quantidade" type="number"><br>
+<input name="minimo" type="number"><br>
+<button>Salvar</button>
+</form>

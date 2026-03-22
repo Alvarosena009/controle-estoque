@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<h2>Cadastro de Usuário</h2>
+
+<form method="post">
+<input name="nome" placeholder="Nome"><br>
+<input name="login" placeholder="Login"><br>
+<input name="senha" type="password"><br>
+
+<select name="perfil">
+<option>Administrador</option>
+<option>Comum</option>
+</select>
+
+<button>Salvar</button>
+</form>

@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<h2>Login</h2>
+
+<form method="post">
+<input name="login" placeholder="Login"><br>
+<input name="senha" type="password" placeholder="Senha"><br>
+<button>Entrar</button>
+</form>
+
+{% with messages = get_flashed_messages() %}
+  {% for msg in messages %}
+    <p style="color:red">{{msg}}</p>
+  {% endfor %}
+{% endwith %}
